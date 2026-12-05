@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yobih's Music</title>
+<style>
+* { box-sizing: border-box; }
+body { background:#121212; color:white; font-family:Arial; margin:0; padding:0; padding-bottom:20px; overflow-x:hidden; }
+body.light { background:#fff0f5; color:#111; }
+body.light .card, body.light .playlist-row { background:white; color:#111; }
+
+/* FLOWERS FALLING */
+.bg-anime { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+.bg-anime span { position:absolute; font-size:26px; opacity:0.7; animation:fall linear infinite; }
+@keyframes fall { 0%{ transform:translateY(-50px) rotate(0deg); opacity:0; } 10%{ opacity:0.9; } 90%{ opacity:0.9; } 100%{ transform:translateY(110vh) rotate(360deg); opacity:0; } }
+.bg-anime span:nth-child(1){ left:5%; animation-duration:9s; }
+.bg-anime span:nth-child(2){ left:15%; animation-duration:12s; animation-delay:1s; font-size:32px; }
+.bg-anime span:nth-child(3){ left:25%; animation-duration:8s; animation-delay:2s; }
+.bg-anime span:nth-child(4){ left:35%; animation-duration:11s; animation-delay:0.5s; }
+.bg-anime span:nth-child(5){ left:45%; animation-duration:10s; animation-delay:1.5s; }
+.bg-anime span:nth-child(6){ left:55%; animation-duration:13s; animation-delay:0.2s; }
+.bg-anime span:nth-child(7){ left:65%; animation-duration:9s; animation-delay:2.5s; }
+.bg-anime span:nth-child(8){ left:75%; animation-duration:12s; animation-delay:1s; font-size:32px; }
+.bg-anime span:nth-child(9){ left:85%; animation-duration:10s; }
+.bg-anime span:nth-child(10){ left:95%; animation-duration:11s; animation-delay:3s; }
+
+/* ANIME FLOATING */
+.anime-float { position:fixed; z-index:1; pointer-events:none; font-size:45px; animation:floaty 4s ease-in-out infinite; }
+.anime-left { left:5px; bottom:120px; }
+.anime-right { right:5px; bottom:180px; animation-delay:1s; }
+@keyframes floaty { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-15px); } }
+
+.header { background:linear-gradient(45deg,#1db954,#ff69b4,#a855f7,#1db954); background-size:300% 300%; animation:gradMove 8s ease infinite; padding:20px 15px 15px; position:relative; z-index:10; border-radius:0 0 25px 25px; }
+@keyframes gradMove { 0%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } 100%{ background-position:0% 50%; } }
+.topbar { display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size:24px; font-weight:900; }
+.mode-btn { background:rgba(0,0,0,0.3); color:white; border:none; padding:9px 13px; border-radius:20px; font-weight:bold; }
+.header p { color:white; margin:5px 0 15px; font-weight:bold; }
+.search-row { display:flex; gap:8px; }
+.search-row input { flex:1; padding:13px; border-radius:30px; border:none; outline:none; background:white; color:black; }
+.search-row button { padding:12px 18px; border-radius:30px; border:none; background:#fff; font-weight:bold; color:#ff1493; }
+.chips { display:flex; gap:8px; overflow-x:auto; margin-top:12px; padding-bottom:5px; }
+.chips button { white-space:nowrap; padding:9px 14px; border-radius:20px; border:none; background:rgba(255,255,255,0.25); color:white; font-weight:bold; }
+.chips button.active { background:white; color:#ff1493; }
+
+/* SMALL VIDEO - ONLY CHANGE */
+.player-box { padding:8px; background:#000; position:sticky; top:0; z-index:30; border-radius:15px; margin:10px 10px 0; border:2px solid #ff69b4; }
+.player-box.hidden { display:none; }
+.video-wrap { width:100%; height:190px; background:#000; border-radius:12px; overflow:hidden; }
+.video-wrap iframe { width:100%; height:100%; border:none; }
+.player-info { display:flex; align-items:center; gap:8px; margin-top:7px; }
+.player-info img { width:38px; height:38px; border-radius:8px; object-fit:cover; }
+.player-info .info { flex:1; overflow:hidden; }
+.player-info .info b { font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; color:white; }
+.player-info .info small { color:#aaa; font-size:11px; }
+.player-info button { background:#333; color:white; border:none; padding:7px 10px; border-radius:50%; }
+
+.banner { margin:15px 15px 0; padding:15px; border-radius:20px; background:linear-gradient(45deg,#ff69b4,#a855f7); color:white; text-align:center; position:relative; z-index:2; }
+.banner b { font-size:18px; }
+.banner p { margin:5px 0 0; font-size:13px; }
+.section { padding:0 15px; position:relative; z-index:2; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.card { background:#1e1e1e; border-radius:20px; padding:10px; cursor:pointer; border:1px solid rgba(255,105,180,0.15); }
+.card img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:15px; }
+.card b { display:block; margin-top:8px; font-size:14px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.card small { color:#aaa; }
+.card button { width:100%; margin-top:8px; padding:9px; border-radius:20px; border:none; background:linear-gradient(45deg,#1db954,#ff69b4); font-weight:bold; color:white; }
+.card button.added { background:#333; color:#1db954; }
+.playlist-row { display:flex; gap:12px; background:#1e1e1e; margin:10px 0; padding:10px; border-radius:15px; align-items:center; }
+.playlist-row img { width:60px; height:60px; object-fit:cover; border-radius:10px; }
+.playlist-row .info { flex:1; }
+.top-btns { display:flex; gap:8px; margin-top:10px; }
+.top-btns button { flex:1; padding:11px; border-radius:25px; border:none; font-weight:bold; }
+.btn-green { background:linear-gradient(45deg,#1db954,#ff69b4); color:white; }
+.btn-gray { background:#2a2a2a; color:white; }
+footer { text-align:center; padding:25px 15px 10px; color:#888; font-size:13px; position:relative; z-index:2; }
+footer .wa-btn { display:inline-block; background:#25D366; color:white; text-decoration:none; padding:10px 20px; border-radius:25px; font-weight:bold; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="bg-anime"><span>🌸</span><span>🌺</span><span>🌷</span><span>✨</span><span>🌸</span><span>💮</span><span>🌺</span><span>🌸</span><span>✨</span><span>🌷</span></div>
+<div class="anime-float anime-left">👧🏻🎧</div>
+<div class="anime-float anime-right">🦋🌸</div>
+
+<div class="header">
+  <div class="topbar">
+    <div class="logo">🎵 YOBIH'S MUSIC 🌸</div>
+    <button class="mode-btn" onclick="toggleMode()" id="modeBtn">☀️ Light</button>
+  </div>
+  <p>✨ Yobih's Music • Full Songs • Trending • Playlist ✨</p>
+  <div class="search-row">
+    <input id="search" placeholder="Search song... 🌸" onkeydown="if(event.key==='Enter') searchMusic()">
+    <button onclick="searchMusic()">Search 🔍</button>
+  </div>
+  <div class="chips">
+    <button class="active" onclick="loadTrending('Top Hits 2026', this)">🔥 Top Hits</button>
+    <button onclick="loadTrending('Trending songs Kenya', this)">🇰🇪 Kenya</button>
+    <button onclick="loadTrending('Amapiano 2026', this)">🎹 Amapiano</button>
+    <button onclick="loadTrending('Afrobeats hits 2026', this)">💃 Afrobeats</button>
+    <button onclick="loadTrending('Gospel Kenya hits', this)">🙏 Gospel</button>
+    <button onclick="loadTrending('Gengetone hits', this)">🎤 Gengetone</button>
+    <button onclick="loadTrending('Anime songs', this)">🎌 Anime</button>
+  </div>
+</div>
+
+<div class="banner"><b>Welcome to Yobih's World 🌸</b><p>Music • Anime • Vibes • Flowers - Enjoy!</p></div>
+
+<div id="playerBox" class="player-box hidden">
+  <div class="video-wrap"><iframe id="ytPlayer" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+  <div class="player-info">
+    <img id="miniImg" src="">
+    <div class="info"><b id="miniTitle">Now Playing</b><small id="miniArtist"></small></div>
+    <button onclick="closePlayer()">✕</button>
+  </div>
+</div>
+
+<div class="section">
+  <h3 id="sectionTitle">🔍 Results 🌸</h3>
+  <div id="results" class="grid"></div>
+  <h3>❤️ My Playlist 🌷 <span id="count">(0)</span></h3>
+  <div class="top-btns">
+    <button class="btn-green" onclick="downloadPlaylist()">⬇ Download Playlist</button>
+    <button class="btn-gray" onclick="clearPlaylist()">Clear</button>
+  </div>
+  <div id="playlist"></div>
+</div>
+
+<script>
+const API = "https://music-backend-jblt.onrender.com";
+let playlist = JSON.parse(localStorage.getItem("myPlaylist") || "[]");
+let currentList = [];
+function toggleMode(){
+  let isLight = document.body.classList.toggle("light");
+  document.getElementById("modeBtn").innerText = isLight ? "🌙 Dark" : "☀️ Light";
+}
+function loadTrending(q, btn){
+  document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById("search").value = q;
+  document.getElementById("sectionTitle").innerText = "🔥 " + q;
+  searchMusic();
+}
+async function searchMusic() {
+  let q = document.getElementById("search").value.trim() || "Top Hits 2026";
+  document.getElementById("results").innerHTML = "<p>Loading... 🌸</p>";
+  try {
+    let res = await fetch(`${API}/search?q=${encodeURIComponent(q)}`);
+    let data = await res.json();
+    currentList = data.results || [];
+    if (currentList.length === 0) { document.getElementById("results").innerHTML = "<p>No results</p>"; return; }
+    let html = "";
+    currentList.forEach((song, i) => {
+      let inList = playlist.find(s => s.videoId === song.videoId);
+      html += `<div class="card"><img src="${song.thumbnail}" onclick="play(${i})"><b onclick="play(${i})">${song.title}</b><small>${song.artist}</small><button class="${inList ? 'added' : ''}" onclick="addToPlaylist(${i})">${inList ? '✓ In Playlist' : '+ Playlist 🌸'}</button></div>`;
+    });
+    document.getElementById("results").innerHTML = html;
+  } catch(e) { document.getElementById("results").innerHTML = "Failed. Wait 30 sec and tap Search again."; }
+}
+function play(i){ showMini(currentList[i]); }
+function playFromPlaylist(i){ showMini(playlist[i]); }
+function showMini(song){
+  if(!song) return;
+  document.getElementById("playerBox").classList.remove("hidden");
+  document.getElementById("miniTitle").innerText = song.title;
+  document.getElementById("miniArtist").innerText = song.artist;
+  document.getElementById("miniImg").src = song.thumbnail;
+  document.getElementById("ytPlayer").src = "https://www.youtube.com/embed/" + song.videoId + "?autoplay=1&rel=0";
+}
+function closePlayer(){
+  document.getElementById("playerBox").classList.add("hidden");
+  document.getElementById("ytPlayer").src = "";
+}
+function addToPlaylist(i){
+  let song = currentList[i];
+  if(playlist.find(s=>s.videoId===song.videoId)){ alert("Already in playlist"); return; }
+  playlist.push(song);
+  localStorage.setItem("myPlaylist", JSON.stringify(playlist));
+  showPlaylist();
+  searchMusic();
+}
+function showPlaylist(){
+  document.getElementById("count").innerText = "(" + playlist.length + ")";
+  let html = "";
+  playlist.forEach((song, index) => {
+    html += `<div class="playlist-row"><img src="${song.thumbnail}" onclick="playFromPlaylist(${index})"><div class="info" onclick="playFromPlaylist(${index})"><b>${song.title}</b><br><small>${song.artist}</small></div><button class="btn-gray" onclick="removeSong(${index})">X</button></div>`;
+  });
+  if(playlist.length===0) html = "<p>No songs yet 🌸</p>";
+  document.getElementById("playlist").innerHTML = html;
+}
+function removeSong(i){ playlist.splice(i,1); localStorage.setItem("myPlaylist", JSON.stringify(playlist)); showPlaylist(); }
+function clearPlaylist(){ playlist=[]; localStorage.removeItem("myPlaylist"); showPlaylist(); }
+function downloadPlaylist(){
+  if(playlist.length===0){ alert("Playlist empty"); return; }
+  let text = "YOBIH'S MUSIC\n\n";
+  playlist.forEach((s,i)=>{ text += (i+1)+". "+s.title+" - "+s.artist+" - "+s.url+"\n"; });
+  let a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"})); a.download="yobihs-playlist.txt"; a.click();
+}
+searchMusic();
+showPlaylist();
+</script>
+<footer><div>🌸 © 2026 Yobih's Music • All Rights Reserved 🌸<br>Made by <b style="color:#ff69b4;">Yobih</b> ❤️✨<br><a class="wa-btn" href="https://wa.me/254743436105" target="_blank">💬 Chat on WhatsApp</a></div></footer>
+</body>
+</html>
